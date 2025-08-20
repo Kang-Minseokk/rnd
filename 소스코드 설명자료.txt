@@ -1,0 +1,54 @@
+coco_metric.py : coco 형식의 평가 metric을 정의
+convert_tf_record.py : 'thermal_create_coco_tfrecord'의 변환과정을 모든 카테고리에 대해 병렬적으로 수행
+dataloader.py : 데이터(입력 및 라벨)를 학습 및 평가가 가능한 형태로 변환
+det_model_fn.py : 모델 구조와 손실 함수 등을 포함하는 함수들을 정의
+efficientdet_arch.py : EfficientDet 모델 구조 정의
+evaluate.py : 학습된 모델을 test 데이터셋에 대해 평가 (average precision 메트릭)
+hparams_config.py : 학습에 이용되는 hyperparameter들에 대한 configuration 문서
+inference.py : 모델 추론에 이용되는 객체 및 함수들 정의
+iou_utils.py : Intersection over Union 값을 활용한 손실 함수 정의
+main.py : 학습 및 평가 실행
+model_inspect.py : 모델 저장, 모델 추론, 모델 형식 변환 등 다양한 목적의 함수들 정의
+nms_np.py : Non-maximum suppression 관련 함수들 정의
+pr_curve.py : COCOeval 기반의 precision matrix에 따라 PR curve를 그려줌
+split_all_files.py : 'cocosplit'의 파일 분할 과정을 모든 카테고리에 대해 병렬적으로 수행
+utils.py : 파싱, 배치 정규화, 활성함수, 체크포인트 변환 등 다용도의 함수를 포함
+
+aug/autoaugment.py : 데이터에 대한 auto-augmentation 방법 정의(https://arxiv.org/abs/1906.11172)
+aug/grid_mask.py : 임의의 격차를 masking하는 augmentation 방법 정의
+
+backbone/backbone_factory.py : EfficientNet을 포함하는 다양한 backbone 모델을 불러옴
+backbone/efficientnet_builder.py : Parameter에 따른 EfficientNet 모델을 생성
+backbone/efficientnet_model.py : EfficientNet 모델 구조 정의
+
+cocosplit/cocosplit.py : COCO 형식의 데이터셋을 정해진 비율에 따라 train/validation/test 데이터셋으로 분할
+
+dataset/label_map_util.py : tfrecord 변환시 label id mapping에 대한 함수들 정의
+dataset/tfrecord_util.py : tfrecord 형식의 파일 처리에 대한 함수들 정의
+dataset/thermal_create_coco_tfrecord.py : COCO형식의 dataset을 tfrecord형식으로 변환
+
+keras/anchors.py : 객체 탐지에 대한 학습 과정에서 모든 anchor box에 대한 label 생성
+keras/efficientdet_keras.py : Keras framework로 구현된 EfficientDet 모델 구조
+keras/fpn_configs.py : 모델 구조에 대한 hyperparameter에 따라 BiFPN/QuFPN의 구조 정의
+keras/label_util.py : ImageNet dataset에 대한 label id를 mapping
+keras/postprocess.py : Anchor 기반 객체 탐지에 대한 후처리 함수들 정의
+keras/tfmot.py : 모델 최적화에 대한 함수들 정의
+keras/util_keras.py : 일반적인 Keras framework에 대한 util 함수
+
+object_detection/argmax_matcher.py : 유사도가 가장 큰 bounding box와 label을 매칭
+object_detection/box_list.py : Bounding box 객체를 정의
+object_detection/faster_rcnn_box_coder.py : Faster RCNN 형식으로 bounding box를 변환
+object_detection/matcher.py : 탐지된 bounding box와 label을 매칭
+object_detection/preprocessor.py : 학습 데이터를 전처리(scaling, crop, resize 등)
+object_detection/region_similarity_calculator.py : Bounding box 간의 유사도를 측정
+object_detection/shape_utils.py : Bounding box의 모양이 같은지 판단하는 함수들을 포함
+object_detection/target_assigner.py : 예측한 bounding box에 대해 ground_truth 값을 배정
+object_detection/tf_example_decoder.py : byte형식으로 인코딩된 tfrecord 형식의 파일을 디코딩
+
+
+
+
+
+
+
+
